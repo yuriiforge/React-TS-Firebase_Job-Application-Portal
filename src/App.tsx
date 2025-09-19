@@ -1,5 +1,14 @@
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import LoginPage from './pages/Login';
+import RegisterPage from './pages/Register';
+
+const router = createBrowserRouter([
+  { path: '/login', element: <LoginPage /> },
+  { path: '/register', element: <RegisterPage /> },
+]);
+
 const App = () => {
-  return <h1>Hello world</h1>;
+  return <RouterProvider router={router} />;
 };
 
 export default App;
