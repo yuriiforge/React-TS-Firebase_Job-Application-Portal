@@ -5,6 +5,10 @@ import HomePage from './pages/Home';
 import { ROUTES } from './routes';
 import ProtectedRoute from './components/ProtectedRoute';
 import PublicRoute from './components/PublicRoute';
+import { useSelector } from 'react-redux';
+import { type RootState } from './redux/store';
+import Loader from './components/Loader';
+import './stylesheets/custom-components.css';
 
 const router = createBrowserRouter([
   {
@@ -34,7 +38,14 @@ const router = createBrowserRouter([
 ]);
 
 const App = () => {
-  return <RouterProvider router={router} />;
+  const { loading } = useSelector((s: RootState) => s.alert);
+
+  return (
+    <>
+      {loading && <Loader />}
+      <RouterProvider router={router} />;
+    </>
+  );
 };
 
 export default App;

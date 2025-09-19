@@ -6,13 +6,22 @@ import { LoginUser } from '../api/auth';
 import toast from 'react-hot-toast';
 import { handleAppError } from '../utils/errorHandler';
 import { LocalStorageNames } from '../enums/local-storage';
+import type { AppDispatch } from '../redux/store';
+import { useDispatch } from 'react-redux';
+import { hideLoading, showLoading } from '../redux/slices/alertSlice';
 
 const LoginPage = () => {
+  const dispatch: AppDispatch = useDispatch();
+
   const navigate = useNavigate();
 
   const handleFinish = async (values: LoginFormData) => {
     try {
+      dispatch(showLoading());
+
       const response = await LoginUser(values);
+
+      dispatch(hideLoading());
 
       if (response.success) {
         toast.success(response.message);
@@ -25,6 +34,7 @@ const LoginPage = () => {
         navigate(ROUTES.home);
       } else {
         toast.error(response.message);
+        dispatch(hideLoading());
       }
     } catch (error: unknown) {
       handleAppError(error);

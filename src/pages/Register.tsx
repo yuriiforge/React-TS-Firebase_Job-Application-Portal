@@ -5,14 +5,22 @@ import { RegisterUser } from '../api/auth';
 import { handleAppError } from '../utils/errorHandler';
 import type { RegisterFormData } from '../types/auth';
 import toast from 'react-hot-toast';
+import type { AppDispatch } from '../redux/store';
+import { useDispatch } from 'react-redux';
+import { hideLoading, showLoading } from '../redux/slices/alertSlice';
 
 const RegisterPage = () => {
+  const dispatch: AppDispatch = useDispatch();
+
   const navigate = useNavigate();
 
   const handleFinish = async (values: RegisterFormData) => {
     try {
+      dispatch(showLoading());
+
       const response = await RegisterUser(values);
 
+      dispatch(hideLoading());
       if (response.success) {
         toast.success(response.message);
         navigate(ROUTES.home);
@@ -21,6 +29,7 @@ const RegisterPage = () => {
       }
     } catch (error: unknown) {
       handleAppError(error);
+      dispatch(hideLoading());
     }
   };
 

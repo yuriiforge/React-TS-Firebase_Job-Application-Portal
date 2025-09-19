@@ -1,0 +1,14 @@
+.loader-parent {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(31, 31, 31, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.spinner-border {
+  width: 80px;
+  height: 80px;
+}

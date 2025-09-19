@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
 import { LocalStorageNames } from '../enums/local-storage';
-import { redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { ROUTES } from '../routes';
 
 const PublicRoute = ({ children }: PropsWithChildren) => {
@@ -8,10 +8,10 @@ const PublicRoute = ({ children }: PropsWithChildren) => {
   const user = userString ? JSON.parse(userString) : null;
 
   if (user) {
-    redirect(ROUTES.home);
+    return <Navigate to={ROUTES.home} replace />;
   }
 
-  return children;
+  return <>{children}</>;
 };
 
 export default PublicRoute;
