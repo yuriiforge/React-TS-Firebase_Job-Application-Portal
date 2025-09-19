@@ -1,15 +1,24 @@
-import { Form, Input } from 'antd';
+import { Button, Form, Input } from 'antd';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../routes';
-
-type LoginFormData = {
-  email: string;
-  password: string;
-};
+import type { LoginFormData } from '../types/auth';
+import { LoginUser } from '../api/auth';
+import toast from 'react-hot-toast';
+import { handleAppError } from '../utils/errorHandler';
 
 const LoginPage = () => {
-  const handleFinish = (values: LoginFormData) => {
-    console.log('Success: ', values);
+  const handleFinish = async (values: LoginFormData) => {
+    try {
+      const response = await LoginUser(values);
+
+      if (response.success) {
+        toast.success(response.message);
+      } else {
+        toast.error(response.message);
+      }
+    } catch (error: unknown) {
+      handleAppError(error);
+    }
   };
 
   return (
@@ -36,9 +45,14 @@ const LoginPage = () => {
           >
             <Input.Password placeholder="********" style={{ height: '50px' }} />
           </Form.Item>
-          <button type="submit" className="primary-contained-btn w-100 mt-2">
+          <Button
+            type="primary"
+            style={{ backgroundColor: '#171717', height: '50px' }}
+            htmlType="submit"
+            block
+          >
             Login
-          </button>
+          </Button>
         </Form>
         <Link to={ROUTES.register} className="d-block mt-2">
           Not a member? Click here to register

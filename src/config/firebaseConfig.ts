@@ -12,4 +12,4 @@ const firebaseConfig = {
 };
 
 export const app = initializeApp(firebaseConfig);
-export const fireDB = getFirestore();
+export const fireDB = getFirestore(app);
