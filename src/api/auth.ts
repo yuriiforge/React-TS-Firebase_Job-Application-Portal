@@ -35,6 +35,7 @@ export const LoginUser = async (payload: LoginFormData) => {
     return {
       success: true,
       message: 'Login Successful!',
+      data: { ...user, password: '' },
     };
   } catch (error) {
     console.error(error);

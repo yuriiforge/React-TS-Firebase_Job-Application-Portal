@@ -1,18 +1,28 @@
 import { Button, Form, Input } from 'antd';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../routes';
 import type { LoginFormData } from '../types/auth';
 import { LoginUser } from '../api/auth';
 import toast from 'react-hot-toast';
 import { handleAppError } from '../utils/errorHandler';
+import { LocalStorageNames } from '../enums/local-storage';
 
 const LoginPage = () => {
+  const navigate = useNavigate();
+
   const handleFinish = async (values: LoginFormData) => {
     try {
       const response = await LoginUser(values);
 
       if (response.success) {
         toast.success(response.message);
+
+        localStorage.setItem(
+          LocalStorageNames.User,
+          JSON.stringify(response.data)
+        );
+
+        navigate(ROUTES.home);
       } else {
         toast.error(response.message);
       }

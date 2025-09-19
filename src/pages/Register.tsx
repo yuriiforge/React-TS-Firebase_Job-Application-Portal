@@ -1,5 +1,5 @@
 import { Button, Form, Input } from 'antd';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../routes';
 import { RegisterUser } from '../api/auth';
 import { handleAppError } from '../utils/errorHandler';
@@ -7,12 +7,15 @@ import type { RegisterFormData } from '../types/auth';
 import toast from 'react-hot-toast';
 
 const RegisterPage = () => {
+  const navigate = useNavigate();
+
   const handleFinish = async (values: RegisterFormData) => {
     try {
       const response = await RegisterUser(values);
 
       if (response.success) {
         toast.success(response.message);
+        navigate(ROUTES.home);
       } else {
         toast.error(response.message);
       }
