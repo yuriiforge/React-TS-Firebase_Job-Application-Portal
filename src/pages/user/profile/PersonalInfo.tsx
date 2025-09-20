@@ -30,7 +30,7 @@ const PersonalInfo = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label="Career Objective" name="carreerObjective">
+        <Form.Item label="Career Objective" name="careerObjective">
           <TextArea
             rows={4}
             className="custom-textarea"
