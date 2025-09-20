@@ -61,6 +61,7 @@ const Layout = () => {
             return (
               <div
                 key={index}
+                onClick={item.onclick}
                 className={`menu-item ${isActive ? 'active-menu-item' : null}`}
               >
                 {item.icon}

@@ -15,14 +15,15 @@ import Loader from './components/Loader';
 import './stylesheets/custom-components.css';
 import './stylesheets/layout.css';
 import Layout from './components/Layout';
+import Profile from './pages/user/profile';
 
 const router = createBrowserRouter([
   {
-    path: '/',
+    path: ROUTES.base,
     element: <Navigate to="/login" replace />,
   },
   {
-    path: ROUTES.home,
+    path: ROUTES.base,
     element: (
       <ProtectedRoute>
         <Layout />
@@ -30,8 +31,13 @@ const router = createBrowserRouter([
     ),
     children: [
       {
-        path: '',
+        index: true,
+        path: ROUTES.home,
         element: <HomePage />,
+      },
+      {
+        path: ROUTES.profile,
+        element: <Profile />,
       },
     ],
   },

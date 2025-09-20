@@ -12,3 +12,25 @@
   width: 80px;
   height: 80px;
 }
+
+.page-title {
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.custom-input .custom-textarea {
+  border: 1px solid gray !important;
+  height: 40px !important;
+  width: 100% !important;
+  padding-left: 20px;
+}
+
+.custom-textarea {
+  min-height: 60px !important;
+}
+
+.custom-input:focus,
+.custom-textarea:focus {
+  outline: none !important;
+  border: 1px solid #171717 !important;
+}
