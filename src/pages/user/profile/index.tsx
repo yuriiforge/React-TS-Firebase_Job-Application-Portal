@@ -3,11 +3,16 @@ import { Button, Form, Tabs } from 'antd';
 import PersonalInfo from './PersonalInfo';
 import Education from './Education';
 import Experience from './Experience';
-import type { FormData } from '../../../types/profile';
+import type { UpdateProfileFormData } from '../../../types/profile';
+import useUserData from '../../../hooks/useUserData';
+import { useUpdateProfile } from '../../../hooks/useUpdateProfile';
 
 const Profile = () => {
-  const onFinish = (values: FormData) => {
-    console.log(values);
+  const { userData } = useUserData();
+  const { updateProfile } = useUpdateProfile();
+
+  const onFinish = (values: UpdateProfileFormData) => {
+    updateProfile(values);
   };
 
   const tabItems = [
@@ -19,28 +24,30 @@ const Profile = () => {
   return (
     <div>
       <PageTitle title="profile" />
-      <Form layout="vertical" onFinish={onFinish}>
-        <Tabs
-          defaultActiveKey="1"
-          items={tabItems.map((tab) => ({
-            key: tab.key,
-            label: tab.label,
-            children: tab.component,
-          }))}
-        ></Tabs>
-        <div className="d-flex justify-content-end gap-4 mt-2">
-          <Button className="primary-contained-btn" type="default">
-            Cancel
-          </Button>
-          <Button
-            className="primary-outlined-btn"
-            type="primary"
-            htmlType="submit"
-          >
-            Save
-          </Button>
-        </div>
-      </Form>
+      {userData && (
+        <Form layout="vertical" onFinish={onFinish} initialValues={userData}>
+          <Tabs
+            defaultActiveKey="1"
+            items={tabItems.map((tab) => ({
+              key: tab.key,
+              label: tab.label,
+              children: tab.component,
+            }))}
+          ></Tabs>
+          <div className="d-flex justify-content-end gap-4 mt-2">
+            <Button className="primary-contained-btn" type="default">
+              Cancel
+            </Button>
+            <Button
+              className="primary-outlined-btn"
+              type="primary"
+              htmlType="submit"
+            >
+              Save
+            </Button>
+          </div>
+        </Form>
+      )}
     </div>
   );
 };

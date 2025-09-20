@@ -1,4 +1,4 @@
-export interface FormData {
+export interface UpdateProfileFormData {
   firstName: string;
   lastName: string;
   email: string;
@@ -30,4 +30,8 @@ export interface FormData {
     description: string;
     duration: string;
   }[];
+}
+
+export interface UserData extends UpdateProfileFormData {
+  id: string;
 }
