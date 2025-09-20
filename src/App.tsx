@@ -1,4 +1,8 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import {
+  createBrowserRouter,
+  Navigate,
+  RouterProvider,
+} from 'react-router-dom';
 import LoginPage from './pages/Login';
 import RegisterPage from './pages/Register';
 import HomePage from './pages/Home';
@@ -9,9 +13,30 @@ import { useSelector } from 'react-redux';
 import { type RootState } from './redux/store';
 import Loader from './components/Loader';
 import './stylesheets/custom-components.css';
+import './stylesheets/layout.css';
+import Layout from './components/Layout';
 
 const router = createBrowserRouter([
   {
+    path: '/',
+    element: <Navigate to="/login" replace />,
+  },
+  {
+    path: ROUTES.home,
+    element: (
+      <ProtectedRoute>
+        <Layout />
+      </ProtectedRoute>
+    ),
+    children: [
+      {
+        path: '',
+        element: <HomePage />,
+      },
+    ],
+  },
+  {
+    index: true,
     path: ROUTES.login,
     element: (
       <PublicRoute>
@@ -25,14 +50,6 @@ const router = createBrowserRouter([
       <PublicRoute>
         <RegisterPage />
       </PublicRoute>
-    ),
-  },
-  {
-    path: ROUTES.home,
-    element: (
-      <ProtectedRoute>
-        <HomePage />
-      </ProtectedRoute>
     ),
   },
 ]);

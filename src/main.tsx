@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.tsx';
 import 'antd/dist/reset.css';
+import 'remixicon/fonts/remixicon.css';
 import { Toaster } from 'react-hot-toast';
 import { Provider } from 'react-redux';
 import store from './redux/store.ts';
