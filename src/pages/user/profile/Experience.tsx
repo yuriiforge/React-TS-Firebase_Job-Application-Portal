@@ -50,13 +50,13 @@ function Experince() {
                   </Form.Item>
                 </Col>
                 <i
-                  className="ri-delete-bin-line"
+                  className="ri-delete-bin-line mt-3 delete-icon"
                   onClick={() => remove(name)}
-                ></i>
+                />
               </Row>
             ))}
             <Form.Item>
-              <Button className="primary-outlined-btn" onClick={() => add()}>
+              <Button className="primary-outlined-btn " onClick={() => add()}>
                 ADD EXPERINCE
               </Button>
             </Form.Item>
@@ -85,7 +85,7 @@ function Experince() {
                     rules={[{ required: true, message: 'required' }]}
                     label="Description"
                   >
-                    <TextArea className="custom-textarea" />
+                    <TextArea rows={1} className="custom-textarea" />
                   </Form.Item>
                 </Col>
                 <Col span={4}>
@@ -100,9 +100,9 @@ function Experince() {
                 </Col>
 
                 <i
-                  className="ri-delete-bin-line"
+                  className="ri-delete-bin-line delete-icon"
                   onClick={() => remove(name)}
-                ></i>
+                />
               </Row>
             ))}
             <Form.Item>

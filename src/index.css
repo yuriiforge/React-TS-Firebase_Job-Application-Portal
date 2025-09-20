@@ -93,3 +93,34 @@ h6 {
   padding-bottom: 0 !important;
   margin-bottom: 0 !important;
 }
+
+.ant-tabs-tab-btn {
+  color: gray !important;
+}
+
+.ant-tabs-tab-active {
+  color: black !important;
+}
+
+.ant-tabs-tab.ant-tabs-tab-active {
+  color: #555 !important;
+}
+
+.ant-tabs-tab:hover {
+  color: #555;
+}
+
+.ant-tabs-ink-bar {
+  background-color: #999 !important;
+}
+
+.delete-icon {
+  margin-top: 1rem;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.2s;
+}
+
+.delete-icon:hover {
+  color: #555;
+}

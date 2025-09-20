@@ -39,9 +39,9 @@ function Education() {
                   </Form.Item>
                 </Col>
                 <i
-                  className="ri-delete-bin-line"
+                  className="ri-delete-bin-line delete-icon"
                   onClick={() => remove(name)}
-                ></i>
+                />
               </Row>
             ))}
             <Form.Item>
@@ -80,9 +80,9 @@ function Education() {
                 </Col>
 
                 <i
-                  className="ri-delete-bin-line"
+                  className="ri-delete-bin-line delete-icon"
                   onClick={() => remove(name)}
-                ></i>
+                />
               </Row>
             ))}
             <Form.Item>

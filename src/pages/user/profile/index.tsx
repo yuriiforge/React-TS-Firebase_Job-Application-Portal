@@ -1,69 +1,44 @@
 import PageTitle from '../../../components/PageTitle';
-import { Form, Tabs } from 'antd';
+import { Button, Form, Tabs } from 'antd';
 import PersonalInfo from './PersonalInfo';
 import Education from './Education';
 import Experience from './Experience';
-
-const { TabPane } = Tabs;
-
-export interface FormData {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phoneNumber: string;
-  portfolio: string;
-  careerObjective: string;
-  address: string;
-
-  education?: {
-    degree: string;
-    institution: string;
-    percentage: string;
-  }[];
-
-  skills?: {
-    technology: string;
-    rating: string;
-  }[];
-
-  experience?: {
-    company: string;
-    designation: string;
-    duration: string;
-    location: string;
-  }[];
-
-  projects?: {
-    title: string;
-    description: string;
-    duration: string;
-  }[];
-}
+import type { FormData } from '../../../types/profile';
 
 const Profile = () => {
   const onFinish = (values: FormData) => {
     console.log(values);
   };
+
+  const tabItems = [
+    { key: '1', label: 'Personal Info', component: <PersonalInfo /> },
+    { key: '2', label: 'Education', component: <Education /> },
+    { key: '3', label: 'Experience', component: <Experience /> },
+  ];
+
   return (
     <div>
       <PageTitle title="profile" />
       <Form layout="vertical" onFinish={onFinish}>
-        <Tabs defaultActiveKey="1">
-          <TabPane tab="Personal Info" key={1}>
-            <PersonalInfo />
-          </TabPane>
-          <TabPane tab="Education" key={2}>
-            <Education />
-          </TabPane>
-          <TabPane tab="Experience" key={3}>
-            <Experience />
-          </TabPane>
-        </Tabs>
-        <div className="d-flex justify-content-end">
-          <button className="primary-outlined-btn">Cancel</button>
-          <button className="primary-contained-btn" type="submit">
+        <Tabs
+          defaultActiveKey="1"
+          items={tabItems.map((tab) => ({
+            key: tab.key,
+            label: tab.label,
+            children: tab.component,
+          }))}
+        ></Tabs>
+        <div className="d-flex justify-content-end gap-4 mt-2">
+          <Button className="primary-contained-btn" type="default">
+            Cancel
+          </Button>
+          <Button
+            className="primary-outlined-btn"
+            type="primary"
+            htmlType="submit"
+          >
             Save
-          </button>
+          </Button>
         </div>
       </Form>
     </div>
