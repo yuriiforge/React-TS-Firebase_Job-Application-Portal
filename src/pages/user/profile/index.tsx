@@ -1,11 +1,13 @@
 import PageTitle from '../../../components/PageTitle';
-import { Button, Form, Tabs } from 'antd';
+import { Form, Tabs } from 'antd';
 import PersonalInfo from './PersonalInfo';
 import Education from './Education';
 import Experience from './Experience';
 import type { UpdateProfileFormData } from '../../../types/profile';
 import useUserData from '../../../hooks/useUserData';
 import { useUpdateProfile } from '../../../hooks/useUpdateProfile';
+import FormActionButtons from '../../../components/FormActionButtons';
+import { ROUTES } from '../../../routes';
 
 const Profile = () => {
   const { userData } = useUserData();
@@ -34,18 +36,7 @@ const Profile = () => {
               children: tab.component,
             }))}
           ></Tabs>
-          <div className="d-flex justify-content-end gap-4 mt-2">
-            <Button className="primary-contained-btn" type="default">
-              Cancel
-            </Button>
-            <Button
-              className="primary-outlined-btn"
-              type="primary"
-              htmlType="submit"
-            >
-              Save
-            </Button>
-          </div>
+          <FormActionButtons navigateTo={ROUTES.profile} />
         </Form>
       )}
     </div>

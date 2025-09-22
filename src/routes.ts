@@ -8,4 +8,6 @@ export const ROUTES = {
   profile: '/profile',
   appliedJobs: '/applied-jobs',
   postedJobs: '/posted-jobs',
+  postedJobsNew: '/posted-jobs/new',
+  postedJobsEdit: '/posted-jobs/edit/:id',
 };
