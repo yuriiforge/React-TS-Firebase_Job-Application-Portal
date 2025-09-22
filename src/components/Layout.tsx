@@ -80,10 +80,10 @@ const Layout = () => {
         path: ROUTES.jobs,
       },
       {
-        title: 'Profile',
-        onclick: () => navigate(ROUTES.profile),
+        title: 'Users',
+        onclick: () => navigate(ROUTES.allUsers),
         icon: <i className="ri-user-2-line" />,
-        path: ROUTES.profile,
+        path: ROUTES.allUsers,
       },
       {
         title: 'Logout',

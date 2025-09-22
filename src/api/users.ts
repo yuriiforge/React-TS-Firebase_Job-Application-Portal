@@ -1,9 +1,16 @@
-import { doc, getDoc, updateDoc } from 'firebase/firestore';
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  updateDoc,
+} from 'firebase/firestore';
 import { fireDB } from '../config/firebaseConfig';
 import { DbNames } from '../enums/db-names';
 import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
 import type { UpdateProfileFormData, UserData } from '../types/profile';
 import { handleAppError } from '../utils/errorHandler';
+import type { User } from '../types/auth';
 
 type UpdateUserProfileResponse =
   | { success: true; message: string }
@@ -69,6 +76,30 @@ export const getUserProfile = async (
     return {
       success: false,
       message: 'Error while getting user data!',
+    };
+  }
+};
+
+export const getAllUsers = async () => {
+  try {
+    const users: User[] = [];
+
+    const querySnapshot = await getDocs(collection(fireDB, DbNames.Users));
+    querySnapshot.forEach((doc) => {
+      users.push({ id: doc.id, ...(doc.data() as Omit<User, 'id'>) });
+    });
+
+    return {
+      success: true,
+      message: 'All users fetched successfully',
+      data: users,
+    };
+  } catch (error) {
+    handleAppError(error);
+
+    return {
+      success: false,
+      message: 'Error fetching users',
     };
   }
 };

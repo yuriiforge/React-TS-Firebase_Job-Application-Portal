@@ -15,4 +15,5 @@ export const ROUTES = {
   // Admin routes
   applications: '/admin/applications',
   jobs: '/admin/jobs',
+  allUsers: '/admin/users',
 };
