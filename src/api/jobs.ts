@@ -4,6 +4,9 @@ import {
   deleteDoc,
   doc,
   getDocs,
+  orderBy,
+  query,
+  updateDoc,
 } from 'firebase/firestore';
 import { handleAppError } from '../utils/errorHandler';
 import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
@@ -46,14 +49,19 @@ export const addNewJobPost = async (
   }
 };
 
-export const getPostedJobsByUser = async (userId: string) => {
+export const getJobs = async (userId?: string) => {
   try {
     const jobs: JobPostWithId[] = [];
-    const querySnapshot = await getDocs(collection(fireDB, DbNames.Jobs));
+    const qry = query(
+      collection(fireDB, DbNames.Jobs),
+      orderBy('postedByUserId', 'desc')
+    );
+    const querySnapshot = await getDocs(qry);
 
     querySnapshot.forEach((doc) => {
       const data = doc.data() as JobPost;
-      if (data.postedByUserId === userId) {
+
+      if (!userId || data.postedByUserId === userId) {
         jobs.push({ id: doc.id, ...data });
       }
     });
@@ -64,10 +72,11 @@ export const getPostedJobsByUser = async (userId: string) => {
     };
   } catch (error) {
     handleAppError(error);
-
     return {
       success: false,
-      message: `Fail to get job posts by user ${userId}`,
+      message: userId
+        ? `Fail to get job posts by user ${userId}`
+        : `Fail to get all job posts`,
     };
   }
 };
@@ -86,6 +95,31 @@ export const deleteJob = async (id: string) => {
     return {
       success: false,
       message: 'Error while deleting the job',
+    };
+  }
+};
+
+export const editJobDetails = async (payload: Partial<JobPostWithId>) => {
+  try {
+    const { id, ...data } = payload;
+
+    if (!id) {
+      return { success: false, message: 'Job id is required' };
+    }
+
+    await updateDoc(doc(fireDB, DbNames.Jobs, id), {
+      ...data,
+      updatedOn: moment().format('DD-MM-YYYY HH:mm A'),
+    });
+    return {
+      success: true,
+      message: 'Job updated successfully',
+    };
+  } catch (error) {
+    handleAppError(error);
+    return {
+      success: false,
+      message: 'Something went wrong',
     };
   }
 };

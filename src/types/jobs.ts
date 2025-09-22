@@ -1,4 +1,4 @@
-import { Status } from '../enums/statuses';
+import { type StatusType } from '../enums/statuses';
 
 export interface JobPost {
   title: string;
@@ -14,7 +14,8 @@ export interface JobPost {
   postedByUserId: string;
   postedByUserName: string;
   postedOn: string;
-  status: typeof Status;
+  updatedOn: string;
+  status: StatusType;
 }
 
 export type JobPostWithId = JobPost & { id: string };

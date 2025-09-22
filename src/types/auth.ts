@@ -11,6 +11,7 @@ export type RegisterFormData = {
 
 export type User = {
   id: string;
+  isAdmin?: boolean;
   name: string;
   email: string;
   password: string;

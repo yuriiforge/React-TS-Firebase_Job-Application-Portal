@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { AppDispatch } from '../redux/store';
 import { useDispatch } from 'react-redux';
 import { hideLoading, showLoading } from '../redux/slices/alertSlice';
-import { getPostedJobsByUser } from '../api/jobs';
+import { getJobs } from '../api/jobs';
 import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
 import { handleAppError } from '../utils/errorHandler';
 import type { JobPostWithId } from '../types/jobs';
@@ -16,7 +16,10 @@ const useGetPostedJobs = () => {
       dispatch(showLoading());
 
       const user = getUserFromLocalStorage();
-      const response = await getPostedJobsByUser(user.id);
+      const userId = user.isAdmin ? undefined : user.id;
+      const response = await getJobs(userId);
+
+      console.log(response);
 
       if (response.success && response.data) {
         setPostedJobs(response.data);

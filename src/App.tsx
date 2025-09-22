@@ -18,6 +18,7 @@ import Layout from './components/Layout';
 import Profile from './pages/user/profile';
 import PostedJobsPage from './pages/user/postedJobs';
 import NewEditJob from './pages/user/postedJobs/NewEditJob';
+import AllJobsPage from './pages/admin/AllJobs';
 
 const router = createBrowserRouter([
   {
@@ -52,6 +53,10 @@ const router = createBrowserRouter([
       {
         path: ROUTES.postedJobsEdit,
         element: <NewEditJob />,
+      },
+      {
+        path: ROUTES.jobs,
+        element: <AllJobsPage />,
       },
     ],
   },
