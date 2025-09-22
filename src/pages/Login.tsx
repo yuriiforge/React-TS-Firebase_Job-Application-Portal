@@ -2,13 +2,13 @@ import { Button, Form, Input } from 'antd';
 import { Link, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../routes';
 import type { LoginFormData } from '../types/auth';
-import { LoginUser } from '../api/auth';
 import toast from 'react-hot-toast';
 import { handleAppError } from '../utils/errorHandler';
 import { LocalStorageNames } from '../enums/local-storage';
 import type { AppDispatch } from '../redux/store';
 import { useDispatch } from 'react-redux';
 import { hideLoading, showLoading } from '../redux/slices/alertSlice';
+import { authService } from '../services/AuthService';
 
 const LoginPage = () => {
   const dispatch: AppDispatch = useDispatch();
@@ -19,7 +19,7 @@ const LoginPage = () => {
     try {
       dispatch(showLoading());
 
-      const response = await LoginUser(values);
+      const response = await authService.login(values);
 
       dispatch(hideLoading());
 

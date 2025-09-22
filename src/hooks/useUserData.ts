@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { handleAppError } from '../utils/errorHandler';
-import { getUserProfile } from '../api/users';
 import { type UserData } from '../types/profile';
 import toast from 'react-hot-toast';
 import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
+import { userService } from '../services/UserService';
 
 const useUserData = () => {
   const user = getUserFromLocalStorage();
@@ -12,7 +12,7 @@ const useUserData = () => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await getUserProfile(user.id);
+        const response = await userService.getProfile(user.id);
 
         if (response.success) {
           setUserData(response.data);

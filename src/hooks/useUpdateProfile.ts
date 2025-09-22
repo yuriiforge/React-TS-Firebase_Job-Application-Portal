@@ -3,9 +3,9 @@ import type { UpdateProfileFormData } from '../types/profile';
 import type { AppDispatch } from '../redux/store';
 import { useCallback } from 'react';
 import { hideLoading, showLoading } from '../redux/slices/alertSlice';
-import { updateUserProfile } from '../api/users';
 import toast from 'react-hot-toast';
 import { handleAppError } from '../utils/errorHandler';
+import { userService } from '../services/UserService';
 
 export const useUpdateProfile = () => {
   const dispatch: AppDispatch = useDispatch();
@@ -14,7 +14,7 @@ export const useUpdateProfile = () => {
     async (values: UpdateProfileFormData) => {
       try {
         dispatch(showLoading());
-        const response = await updateUserProfile(values);
+        const response = await userService.updateProfile(values);
         dispatch(hideLoading());
 
         if (response.success) {

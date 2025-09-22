@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { User } from '../types/auth';
 import { handleAppError } from '../utils/errorHandler';
-import { getAllUsers } from '../api/users';
+import { userService } from '../services/UserService';
 
 const useFetchAllUsers = () => {
   const [users, setUsers] = useState<User[]>([]);
@@ -9,7 +9,7 @@ const useFetchAllUsers = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await getAllUsers();
+        const response = await userService.getAll();
 
         if (response.success && response.data) {
           setUsers(response.data);

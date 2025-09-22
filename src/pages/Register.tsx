@@ -1,13 +1,13 @@
 import { Button, Form, Input } from 'antd';
 import { Link, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../routes';
-import { RegisterUser } from '../api/auth';
 import { handleAppError } from '../utils/errorHandler';
 import type { RegisterFormData } from '../types/auth';
 import toast from 'react-hot-toast';
 import type { AppDispatch } from '../redux/store';
 import { useDispatch } from 'react-redux';
 import { hideLoading, showLoading } from '../redux/slices/alertSlice';
+import { authService } from '../services/AuthService';
 
 const RegisterPage = () => {
   const dispatch: AppDispatch = useDispatch();
@@ -18,7 +18,7 @@ const RegisterPage = () => {
     try {
       dispatch(showLoading());
 
-      const response = await RegisterUser(values);
+      const response = await authService.register(values);
 
       dispatch(hideLoading());
       if (response.success) {
