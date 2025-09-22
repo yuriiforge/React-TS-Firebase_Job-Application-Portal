@@ -7,7 +7,7 @@ import { ROUTES } from '../../routes';
 import type { JobPostWithId } from '../../types/jobs';
 import { type StatusType } from '../../enums/statuses';
 import { handleAppError } from '../../utils/errorHandler';
-import { editJobDetails } from '../../api/jobs';
+import { jobService } from '../../services/JobService';
 
 const AllJobsPage = () => {
   const { postedJobs, fetchPostedJobs } = useGetPostedJobs();
@@ -22,7 +22,7 @@ const AllJobsPage = () => {
 
   const changeStatus = async (id: string, status: StatusType) => {
     try {
-      const response = await editJobDetails({ id, status });
+      const response = await jobService.update({ id, status });
       if (response.success) {
         fetchPostedJobs();
       }

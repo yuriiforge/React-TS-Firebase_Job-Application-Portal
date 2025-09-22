@@ -4,10 +4,12 @@ import { useState, useEffect } from 'react';
 
 import PageTitle from '../components/PageTitle';
 import JobCard from '../components/JobCard';
-import { applyJobPost, getApplicationsByJobId } from '../apis/jobs';
 import useGetJob from '../hooks/useGetJob';
-import type { JobPostWithId } from '../types/jobs';
 import { handleAppError } from '../utils/errorHandler';
+import { applicationService } from '../services/ApplicationService';
+import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
+import { ROUTES } from '../routes';
+import type { ApplicationWithId } from '../types/application';
 
 const JobDescriptionPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -17,7 +19,7 @@ const JobDescriptionPage = () => {
   const [showApplyButton, setShowApplyButton] = useState<boolean>(true);
   const [alreadyApplied, setAlreadyApplied] = useState<boolean>(false);
 
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const user = getUserFromLocalStorage();
 
   useEffect(() => {
     const checkApplications = async () => {
@@ -28,10 +30,13 @@ const JobDescriptionPage = () => {
       }
 
       try {
-        const response = await getApplicationsByJobId(jobData.id);
+        const response = await applicationService.getApplicationsByJobId(
+          jobData.id
+        );
+
         if (
           response.success &&
-          response.data.some((a: any) => a.userId === user.id)
+          response.data?.some((a: ApplicationWithId) => a.userId === user.id)
         ) {
           setShowApplyButton(false);
           setAlreadyApplied(true);
@@ -48,10 +53,13 @@ const JobDescriptionPage = () => {
     if (!jobData) return;
 
     try {
-      const response = await applyJobPost(jobData as JobPostWithId);
+      const response = await applicationService.applyJob({
+        job: jobData,
+        user,
+      });
       if (response.success) {
         message.success(response.message);
-        navigate('/');
+        navigate(ROUTES.base);
       } else {
         message.error(response.message);
       }
