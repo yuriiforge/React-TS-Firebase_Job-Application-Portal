@@ -2,6 +2,7 @@ export interface UpdateProfileFormData {
   firstName: string;
   lastName: string;
   email: string;
+  isAdmin?: boolean;
   phoneNumber: string;
   portfolio: string;
   careerObjective: string;

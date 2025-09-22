@@ -53,6 +53,7 @@ const LoginPage = () => {
             rules={[{ required: true, message: 'Please enter your email!' }]}
           >
             <Input
+              className="custom-input"
               type="text"
               placeholder="john@doe.com"
               style={{ height: '50px' }}
@@ -63,7 +64,11 @@ const LoginPage = () => {
             label="Password"
             rules={[{ required: true, message: 'Please enter your password' }]}
           >
-            <Input.Password placeholder="********" style={{ height: '50px' }} />
+            <Input.Password
+              className="custom-input"
+              placeholder="********"
+              style={{ height: '50px' }}
+            />
           </Form.Item>
           <Button
             type="primary"

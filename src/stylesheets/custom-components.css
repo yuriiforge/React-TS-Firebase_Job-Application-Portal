@@ -29,6 +29,17 @@
   min-height: 60px !important;
 }
 
+.custom-input.ant-input-affix-wrapper {
+  border: none !important;
+  box-shadow: none !important;
+  height: 50px;
+}
+
+.custom-input.ant-input-affix-wrapper .ant-input {
+  height: 100%;
+  padding: 0 12px;
+}
+
 .custom-input:focus,
 .custom-textarea:focus,
 .custom-select:focus {
