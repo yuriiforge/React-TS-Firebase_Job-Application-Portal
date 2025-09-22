@@ -2,8 +2,8 @@ import { useDispatch } from 'react-redux';
 import type { AppDispatch } from '../redux/store';
 import { hideLoading, showLoading } from '../redux/slices/alertSlice';
 import { handleAppError } from '../utils/errorHandler';
-import { deleteJob } from '../api/jobs';
 import { useState } from 'react';
+import { jobService } from '../services/JobService';
 
 const useDeleteJob = () => {
   const dispatch: AppDispatch = useDispatch();
@@ -12,7 +12,7 @@ const useDeleteJob = () => {
   const deleteJobById = async (jobId: string) => {
     try {
       dispatch(showLoading());
-      const response = await deleteJob(jobId);
+      const response = await jobService.delete(jobId);
 
       if (response.success) {
         setIsJobDeleted(true);

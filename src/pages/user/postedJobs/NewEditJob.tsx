@@ -9,8 +9,8 @@ import { handleAppError } from '../../../utils/errorHandler';
 import type { AppDispatch } from '../../../redux/store';
 import { useDispatch } from 'react-redux';
 import { hideLoading, showLoading } from '../../../redux/slices/alertSlice';
-import { addNewJobPost } from '../../../api/jobs';
 import toast from 'react-hot-toast';
+import { jobService } from '../../../services/JobService';
 
 const NewEditJob = () => {
   const { id } = useParams();
@@ -22,7 +22,7 @@ const NewEditJob = () => {
       dispatch(showLoading());
       let response = null;
 
-      response = await addNewJobPost(values);
+      response = await jobService.add(values);
 
       if (response.success) {
         toast.success(response.message);

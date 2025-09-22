@@ -19,7 +19,7 @@ import { handleAppError } from '../utils/errorHandler';
 
 interface ServiceResponse {
   success: boolean;
-  message?: string;
+  message: string;
 }
 
 interface GetJobsResponse<T = JobPostWithId[]> extends ServiceResponse {
@@ -61,7 +61,11 @@ class JobService {
         }
       });
 
-      return { success: true, data: jobs };
+      return {
+        success: true,
+        message: 'Successfully received all users',
+        data: jobs,
+      };
     } catch (error) {
       handleAppError(error);
       return { success: false, message: 'Failed to fetch jobs' };
@@ -80,6 +84,7 @@ class JobService {
       const data = docSnap.data() as JobPost;
       return {
         success: true,
+        message: `Successfully received user with id ${jobId}`,
         data: { id: docSnap.id, ...data } as JobPostWithId,
       };
     } catch (error) {
