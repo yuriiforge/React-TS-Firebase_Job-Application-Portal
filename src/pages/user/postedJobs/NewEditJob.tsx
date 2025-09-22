@@ -1,16 +1,41 @@
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import PageTitle from '../../../components/PageTitle';
 import { Col, Row, Form, Input, Select } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
 import FormActionButtons from '../../../components/FormActionButtons';
 import { ROUTES } from '../../../routes';
-import type { NewJob } from '../../../types/jobs';
+import type { JobPost } from '../../../types/jobs';
+import { handleAppError } from '../../../utils/errorHandler';
+import type { AppDispatch } from '../../../redux/store';
+import { useDispatch } from 'react-redux';
+import { hideLoading, showLoading } from '../../../redux/slices/alertSlice';
+import { addNewJobPost } from '../../../api/jobs';
+import toast from 'react-hot-toast';
 
 const NewEditJob = () => {
   const { id } = useParams();
+  const dispatch: AppDispatch = useDispatch();
+  const navigate = useNavigate();
 
-  const onFinish = (values: NewJob) => {
-    console.log(values);
+  const onFinish = async (values: JobPost) => {
+    try {
+      dispatch(showLoading());
+      let response = null;
+
+      response = await addNewJobPost(values);
+
+      if (response.success) {
+        toast.success(response.message);
+        navigate(ROUTES.postedJobs);
+      } else {
+        toast.error(response.message);
+      }
+
+      dispatch(hideLoading());
+    } catch (error) {
+      dispatch(hideLoading());
+      handleAppError(error);
+    }
   };
 
   return (
@@ -76,26 +101,6 @@ const NewEditJob = () => {
           </Col>
           <Col span={6}>
             <Form.Item
-              label="Experience"
-              name="experience"
-              rules={[{ required: true, message: 'Please enter experience' }]}
-            >
-              <Input className="custom-input" />
-            </Form.Item>
-          </Col>
-          <Col span={6}>
-            <Form.Item
-              label="Notice Period"
-              name="noticePeriod"
-              rules={[
-                { required: true, message: 'Please enter expected salary' },
-              ]}
-            >
-              <Input className="custom-input" />
-            </Form.Item>
-          </Col>
-          <Col span={6}>
-            <Form.Item
               label="Job Type"
               name="jobType"
               rules={[{ required: true, message: 'Please select job type' }]}
@@ -115,9 +120,30 @@ const NewEditJob = () => {
                 { required: true, message: 'Please enter last date to apply' },
               ]}
             >
+              <Input type="date" className="custom-input" />
+            </Form.Item>
+          </Col>
+          <Col span={6}>
+            <Form.Item
+              label="Experience"
+              name="experience"
+              rules={[{ required: true, message: 'Please enter experience' }]}
+            >
               <Input className="custom-input" />
             </Form.Item>
           </Col>
+          <Col span={6}>
+            <Form.Item
+              label="Notice Period"
+              name="noticePeriod"
+              rules={[
+                { required: true, message: 'Please enter expected salary' },
+              ]}
+            >
+              <Input className="custom-input" />
+            </Form.Item>
+          </Col>
+
           <Col span={24}>
             <Form.Item
               label="Job Description"

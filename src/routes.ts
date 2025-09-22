@@ -10,4 +10,5 @@ export const ROUTES = {
   postedJobs: '/posted-jobs',
   postedJobsNew: '/posted-jobs/new',
   postedJobsEdit: '/posted-jobs/edit/:id',
+  jobsEdit: (id: string) => `/posted-jobs/edit/${id}`,
 };
