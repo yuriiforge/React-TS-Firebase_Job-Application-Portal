@@ -55,7 +55,7 @@ const NewEditJob = () => {
           <Col span={6}>
             <Form.Item
               label="Industry"
-              name="induscty"
+              name="industry"
               rules={[{ required: true, message: 'Please select industry' }]}
             >
               <Select className="custom-select">

@@ -6,8 +6,9 @@ import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
 import { handleAppError } from '../utils/errorHandler';
 import type { JobPostWithId } from '../types/jobs';
 import { jobService } from '../services/JobService';
+import type { JobFilters } from '../components/Filters';
 
-const useGetPostedJobs = () => {
+const useGetPostedJobs = (filters?: JobFilters) => {
   const dispatch: AppDispatch = useDispatch();
   const [postedJobs, setPostedJobs] = useState<JobPostWithId[]>([]);
 
@@ -16,10 +17,15 @@ const useGetPostedJobs = () => {
       dispatch(showLoading());
 
       const user = getUserFromLocalStorage();
-      const userId = user.isAdmin ? undefined : user.id;
-      const response = await jobService.getAll(userId);
+      if (!user?.id) {
+        dispatch(hideLoading());
+        return;
+      }
 
-      if (response.success && response.data) {
+      const userId = user.isAdmin ? undefined : user.id;
+      const response = await jobService.getAll(userId, filters);
+
+      if (response.success && Array.isArray(response.data)) {
         setPostedJobs(response.data);
       }
 
@@ -28,13 +34,12 @@ const useGetPostedJobs = () => {
       dispatch(hideLoading());
       handleAppError(error);
     }
-  }, [dispatch]);
+  }, [dispatch, filters]);
 
   useEffect(() => {
     fetchPostedJobs();
   }, [fetchPostedJobs]);
 
-  return { postedJobs, fetchPostedJobs };
+  return { postedJobs, fetchPostedJobs, setPostedJobs };
 };
-
 export default useGetPostedJobs;

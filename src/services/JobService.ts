@@ -26,6 +26,12 @@ interface GetJobsResponse<T = JobPostWithId[]> extends ServiceResponse {
   data?: T;
 }
 
+interface JobFilters {
+  location?: string;
+  industry?: string;
+  experience?: string;
+}
+
 class JobService {
   private jobsCollection = collection(fireDB, DbNames.Jobs);
 
@@ -48,7 +54,10 @@ class JobService {
     }
   }
 
-  async getAll(userId?: string): Promise<GetJobsResponse> {
+  async getAll(
+    userId?: string,
+    filters?: JobFilters
+  ): Promise<GetJobsResponse> {
     try {
       const jobs: JobPostWithId[] = [];
       const qry = query(this.jobsCollection, orderBy('postedByUserId', 'desc'));
@@ -56,14 +65,21 @@ class JobService {
 
       querySnapshot.forEach((doc) => {
         const data = doc.data() as JobPost;
+
         if (!userId || data.postedByUserId !== userId) {
-          jobs.push({ id: doc.id, ...data });
+          if (
+            (!filters?.location || data.location === filters.location) &&
+            (!filters?.industry || data.industry === filters.industry) &&
+            (!filters?.experience || data.experience === filters.experience)
+          ) {
+            jobs.push({ id: doc.id, ...data });
+          }
         }
       });
 
       return {
         success: true,
-        message: 'Successfully received all users',
+        message: 'Successfully received all jobs',
         data: jobs,
       };
     } catch (error) {
