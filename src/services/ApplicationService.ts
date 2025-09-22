@@ -18,6 +18,7 @@ import type {
   ApplicationWithUser,
   ApplyJobPayload,
 } from '../types/application';
+import { notificationsService } from './NotificationsService';
 
 interface ServiceResponse<T = undefined> {
   success: boolean;
@@ -141,15 +142,11 @@ class ApplicationService {
         status: payload.status,
       });
 
-      await addDoc(
-        collection(fireDB, `users/${payload.userId}/notifications`),
-        {
-          title: `Your application for ${payload.jobTitle} in ${payload.company} is ${payload.status}`,
-          onClick: '/applied-jobs',
-          status: 'unread',
-          createdAt: moment().format('DD-MM-YYYY HH:mm A'),
-        }
-      );
+      await notificationsService.send({
+        userId: payload.userId,
+        title: `Your application for ${payload.jobTitle} in ${payload.company} is ${payload.status}`,
+        onClick: '/applied-jobs',
+      });
 
       return {
         success: true,
