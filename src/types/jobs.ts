@@ -1,7 +1,7 @@
 import { type StatusType } from '../enums/statuses';
 
 export interface JobPost {
-  title: string;
+  jobTitle: string;
   industry: string;
   location: string;
   companyName: string;

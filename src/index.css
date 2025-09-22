@@ -124,3 +124,19 @@ h6 {
 .delete-icon:hover {
   color: #555;
 }
+
+.job-card {
+  border: 1px solid #9c9c9c !important;
+  padding: 10px !important;
+  border-radius: 0px !important;
+}
+
+.light-divider {
+  border: 1px solid rgb(186, 186, 186) !important;
+  margin: 5px 0px !important;
+}
+
+.job-card h3 {
+  text-transform: uppercase;
+  font-size: 18px;
+}

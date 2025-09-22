@@ -19,8 +19,6 @@ const useGetPostedJobs = () => {
       const userId = user.isAdmin ? undefined : user.id;
       const response = await getJobs(userId);
 
-      console.log(response);
-
       if (response.success && response.data) {
         setPostedJobs(response.data);
       }
