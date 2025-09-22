@@ -58,7 +58,10 @@ class ApplicationService {
 
       const applicationsWithUser: ApplicationWithUser[] = await Promise.all(
         applicationsSnapshot.docs.map(async (docSnap) => {
-          const appData = docSnap.data() as ApplicationWithId;
+          const appData = {
+            ...(docSnap.data() as ApplicationWithId),
+            id: docSnap.id,
+          };
 
           const userSnap = await getDoc(
             doc(fireDB, DbNames.Users, appData.userId)

@@ -15,8 +15,10 @@ const Header = ({ collapsed, toggleCollapse, userName }: HeaderProps) => (
       <span className="logo">Jobs Application Site</span>
     </div>
     <div className="d-flex gap-1 align-items-center">
-      <i className="ri-shield-user-line" />
+      <i className="ri-notification-line mx-5" />
+
       <span>{userName}</span>
+      <i className="ri-shield-user-line" />
     </div>
   </header>
 );
