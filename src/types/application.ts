@@ -21,3 +21,9 @@ export interface ApplyJobPayload {
   user: User;
   appliedOn?: string;
 }
+
+export interface ApplicationWithUser extends ApplicationWithId {
+  userName: string;
+  email: string;
+  phoneNumber: string;
+}
