@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { AppDispatch } from '../redux/store';
 import { useDispatch } from 'react-redux';
 import { hideLoading, showLoading } from '../redux/slices/alertSlice';
@@ -11,29 +11,29 @@ const useGetPostedJobs = () => {
   const dispatch: AppDispatch = useDispatch();
   const [postedJobs, setPostedJobs] = useState<JobPostWithId[]>([]);
 
-  useEffect(() => {
-    const getData = async () => {
-      try {
-        dispatch(showLoading());
+  const fetchPostedJobs = useCallback(async () => {
+    try {
+      dispatch(showLoading());
 
-        const user = getUserFromLocalStorage();
+      const user = getUserFromLocalStorage();
+      const response = await getPostedJobsByUser(user.id);
 
-        const response = await getPostedJobsByUser(user.id);
-
-        if (response.success && response.data) {
-          setPostedJobs(response.data);
-          dispatch(hideLoading());
-        }
-      } catch (error) {
-        dispatch(hideLoading());
-        handleAppError(error);
+      if (response.success && response.data) {
+        setPostedJobs(response.data);
       }
-    };
 
-    getData();
+      dispatch(hideLoading());
+    } catch (error) {
+      dispatch(hideLoading());
+      handleAppError(error);
+    }
   }, [dispatch]);
 
-  return { postedJobs };
+  useEffect(() => {
+    fetchPostedJobs();
+  }, [fetchPostedJobs]);
+
+  return { postedJobs, fetchPostedJobs };
 };
 
 export default useGetPostedJobs;

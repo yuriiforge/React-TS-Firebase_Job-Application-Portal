@@ -4,10 +4,19 @@ import { ROUTES } from '../../../routes';
 import useGetPostedJobs from '../../../hooks/useGetPostedJobs';
 import { Table } from 'antd';
 import type { JobPostWithId } from '../../../types/jobs';
+import useDeleteJob from '../../../hooks/useDeleteJob';
 
 const PostedJobsPage = () => {
-  const { postedJobs } = useGetPostedJobs();
+  const { postedJobs, fetchPostedJobs } = useGetPostedJobs();
+  const { deleteJobById } = useDeleteJob();
   const navigate = useNavigate();
+
+  const handleDelete = async (jobId: string) => {
+    const res = await deleteJobById(jobId);
+    if (res.success) {
+      fetchPostedJobs();
+    }
+  };
 
   const columns = [
     {
@@ -38,10 +47,13 @@ const PostedJobsPage = () => {
       render: (_: unknown, record: JobPostWithId) => (
         <div className="d-flex gap-2">
           <i
-            className="ri-pencil-line "
+            className="ri-pencil-line"
             onClick={() => navigate(ROUTES.jobsEdit(record.id))}
           />
-          <i className="ri-delete-bin-line " />
+          <i
+            className="ri-delete-bin-line"
+            onClick={() => handleDelete(record.id)}
+          />
         </div>
       ),
     },

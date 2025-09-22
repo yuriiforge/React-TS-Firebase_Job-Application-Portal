@@ -1,4 +1,10 @@
-import { addDoc, collection, getDocs } from 'firebase/firestore';
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+} from 'firebase/firestore';
 import { handleAppError } from '../utils/errorHandler';
 import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
 import { fireDB } from '../config/firebaseConfig';
@@ -62,6 +68,24 @@ export const getPostedJobsByUser = async (userId: string) => {
     return {
       success: false,
       message: `Fail to get job posts by user ${userId}`,
+    };
+  }
+};
+
+export const deleteJob = async (id: string) => {
+  try {
+    await deleteDoc(doc(fireDB, DbNames.Jobs, id));
+
+    return {
+      success: true,
+      message: 'Job delete successfully!',
+    };
+  } catch (error) {
+    handleAppError(error);
+
+    return {
+      success: false,
+      message: 'Error while deleting the job',
     };
   }
 };
