@@ -56,7 +56,7 @@ class JobService {
 
       querySnapshot.forEach((doc) => {
         const data = doc.data() as JobPost;
-        if (!userId || data.postedByUserId === userId) {
+        if (!userId || data.postedByUserId !== userId) {
           jobs.push({ id: doc.id, ...data });
         }
       });
