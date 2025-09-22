@@ -3,6 +3,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   orderBy,
   query,
@@ -77,6 +78,32 @@ export const getJobs = async (userId?: string) => {
       message: userId
         ? `Fail to get job posts by user ${userId}`
         : `Fail to get all job posts`,
+    };
+  }
+};
+
+export const getJob = async (jobId: string) => {
+  try {
+    const docRef = doc(fireDB, DbNames.Jobs, jobId);
+    const docSnap = await getDoc(docRef);
+
+    if (docSnap.exists()) {
+      const data = docSnap.data() as JobPost;
+      return {
+        success: true,
+        data: { id: docSnap.id, ...data } as JobPostWithId,
+      };
+    } else {
+      return {
+        success: false,
+        message: `Job with id ${jobId} not found`,
+      };
+    }
+  } catch (error) {
+    handleAppError(error);
+    return {
+      success: false,
+      message: 'Failed to fetch job',
     };
   }
 };

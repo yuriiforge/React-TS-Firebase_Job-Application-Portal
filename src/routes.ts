@@ -11,6 +11,7 @@ export const ROUTES = {
   postedJobsNew: '/posted-jobs/new',
   postedJobsEdit: '/posted-jobs/edit/:id',
   jobsEdit: (id: string) => `/posted-jobs/edit/${id}`,
+  jobDescriptionId: '/job-description/:id',
   jobDescription: (id: string) => `/job-description/${id}`,
 
   // Admin routes

@@ -20,11 +20,12 @@ import PostedJobsPage from './pages/user/postedJobs';
 import NewEditJob from './pages/user/postedJobs/NewEditJob';
 import AllJobsPage from './pages/admin/AllJobs';
 import AllUsersPage from './pages/admin/AllUsers';
+import JobDescriptionPage from './pages/JobDescription';
 
 const router = createBrowserRouter([
   {
     path: ROUTES.base,
-    element: <Navigate to="/login" replace />,
+    element: <Navigate to={ROUTES.login} replace />,
   },
   {
     path: ROUTES.base,
@@ -38,6 +39,10 @@ const router = createBrowserRouter([
         index: true,
         path: ROUTES.home,
         element: <HomePage />,
+      },
+      {
+        path: ROUTES.jobDescriptionId,
+        element: <JobDescriptionPage />,
       },
       {
         path: ROUTES.profile,
