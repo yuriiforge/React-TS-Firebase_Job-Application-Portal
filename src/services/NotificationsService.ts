@@ -1,12 +1,22 @@
-import { addDoc, collection } from 'firebase/firestore';
+import { addDoc, collection, onSnapshot, query } from 'firebase/firestore';
 import moment from 'moment';
 import { fireDB } from '../config/firebaseConfig';
+
+export type NotificationStatus = 'unread' | 'read';
 
 interface NotificationPayload {
   userId: string;
   title: string;
   onClick: string;
-  status?: 'unread' | 'read';
+  status?: NotificationStatus;
+}
+
+export interface Notification {
+  id?: string;
+  title: string;
+  onClick: string;
+  status: NotificationStatus;
+  createdAt: string;
 }
 
 interface Response {
@@ -37,6 +47,26 @@ class NotificationService {
         message: 'Something went wrong',
       };
     }
+  }
+
+  listenToUserNotifications(
+    userId: string,
+    callback: (notifications: Notification[]) => void
+  ) {
+    const q = query(collection(fireDB, 'users', userId, 'notifications'));
+
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      const notifications: Notification[] = [];
+
+      querySnapshot.forEach((doc) => {
+        const data = doc.data() as Omit<Notification, 'id'>;
+        notifications.push({ id: doc.id, ...data });
+      });
+
+      callback(notifications);
+    });
+
+    return unsubscribe;
   }
 }
 
