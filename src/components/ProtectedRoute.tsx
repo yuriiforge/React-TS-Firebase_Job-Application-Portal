@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
 import { Navigate } from 'react-router-dom';
-import { ROUTES } from '../routes';
+import { ROUTES } from '../config/routes';
 import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
 
 const ProtectedRoute = ({ children }: PropsWithChildren) => {

@@ -18,7 +18,6 @@ export const useChangeApplicationStatus = (
     status: ApplicationStatus
   ) => {
     try {
-      console.log(application);
       dispatch(showLoading());
       const response = await applicationService.changeStatus({
         id: application.id,

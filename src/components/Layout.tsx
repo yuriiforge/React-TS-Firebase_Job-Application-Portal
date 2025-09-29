@@ -1,6 +1,6 @@
 import { Outlet, useNavigate } from 'react-router-dom';
 import { LocalStorageNames } from '../enums/local-storage';
-import { ROUTES } from '../routes';
+import { ROUTES } from '../config/routes';
 import { useEffect, useState, type ReactNode } from 'react';
 import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
 import Header from './Header';

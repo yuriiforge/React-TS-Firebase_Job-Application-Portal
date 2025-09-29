@@ -7,7 +7,7 @@ import type { UpdateProfileFormData } from '../../../types/profile';
 import useUserData from '../../../hooks/useUserData';
 import { useUpdateProfile } from '../../../hooks/useUpdateProfile';
 import FormActionButtons from '../../../components/FormActionButtons';
-import { ROUTES } from '../../../routes';
+import { ROUTES } from '../../../config/routes';
 
 const Profile = () => {
   const { userData } = useUserData();

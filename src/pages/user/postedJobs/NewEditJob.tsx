@@ -3,7 +3,7 @@ import PageTitle from '../../../components/PageTitle';
 import { Col, Row, Form, Input, Select } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
 import FormActionButtons from '../../../components/FormActionButtons';
-import { ROUTES } from '../../../routes';
+import { ROUTES } from '../../../config/routes';
 import type { JobPost } from '../../../types/jobs';
 import { handleAppError } from '../../../utils/errorHandler';
 import type { AppDispatch } from '../../../redux/store';

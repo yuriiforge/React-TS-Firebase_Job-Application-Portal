@@ -12,22 +12,16 @@ import { DbNames } from '../enums/db-names';
 import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
 import { handleAppError } from '../utils/errorHandler';
 
-type UpdateUserProfileResponse =
-  | { success: true; message: string }
-  | { success: false; message: string };
-
-type GetUserProfileResponse =
-  | { success: true; data: UserData }
-  | { success: false; message: string };
-
-type GetAllUsersResponse =
-  | { success: true; message: string; data: User[] }
-  | { success: false; message: string };
+type Response<T> = {
+  success: boolean;
+  message?: string;
+  data?: T;
+};
 
 class UserService {
   private usersCollection = collection(fireDB, DbNames.Users);
 
-  async getProfile(id: string): Promise<GetUserProfileResponse> {
+  async getProfile(id: string): Promise<Response<UserData>> {
     try {
       const docRef = doc(this.usersCollection, id);
       const docSnap = await getDoc(docRef);
@@ -46,7 +40,7 @@ class UserService {
     }
   }
 
-  async getAll(): Promise<GetAllUsersResponse> {
+  async getAll(): Promise<Response<User[]>> {
     try {
       const users: User[] = [];
       const querySnapshot = await getDocs(this.usersCollection);
@@ -68,7 +62,7 @@ class UserService {
 
   async updateProfile(
     payload: Partial<UpdateProfileFormData>
-  ): Promise<UpdateUserProfileResponse> {
+  ): Promise<Response<UserData>> {
     const user = getUserFromLocalStorage();
 
     if (!user?.id) {

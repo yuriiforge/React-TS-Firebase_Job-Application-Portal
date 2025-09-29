@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import PageTitle from '../../../components/PageTitle';
-import { ROUTES } from '../../../routes';
+import { ROUTES } from '../../../config/routes';
 import useGetPostedJobs from '../../../hooks/useGetPostedJobs';
 import { Table } from 'antd';
 import type { JobPostWithId } from '../../../types/jobs';
@@ -31,7 +31,7 @@ const PostedJobsPage = () => {
   const handleShowCandidates = async (jobId: string) => {
     try {
       const response = await applicationService.getApplicationsByJobId(jobId);
-      console.log(response);
+
       if (response.success && response.data) {
         setAppliedCandidates(response.data);
         setCurrentJobId(jobId);

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import PageTitle from '../../components/PageTitle';
 import useDeleteJob from '../../hooks/useDeleteJob';
 import useGetPostedJobs from '../../hooks/useGetPostedJobs';
-import { ROUTES } from '../../routes';
+import { ROUTES } from '../../config/routes';
 import type { JobPostWithId } from '../../types/jobs';
 import { type StatusType } from '../../enums/statuses';
 import { handleAppError } from '../../utils/errorHandler';

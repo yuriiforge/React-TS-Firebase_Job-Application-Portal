@@ -1,6 +1,6 @@
 import { Button, Form, Input } from 'antd';
 import { Link, useNavigate } from 'react-router-dom';
-import { ROUTES } from '../routes';
+import { ROUTES } from '../config/routes';
 import type { LoginFormData } from '../types/auth';
 import toast from 'react-hot-toast';
 import { handleAppError } from '../utils/errorHandler';

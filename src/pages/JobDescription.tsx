@@ -8,7 +8,7 @@ import useGetJob from '../hooks/useGetJob';
 import { handleAppError } from '../utils/errorHandler';
 import { applicationService } from '../services/ApplicationService';
 import { getUserFromLocalStorage } from '../utils/getUserFromLocalStorage';
-import { ROUTES } from '../routes';
+import { ROUTES } from '../config/routes';
 import type { ApplicationWithId } from '../types/application';
 
 const JobDescriptionPage = () => {

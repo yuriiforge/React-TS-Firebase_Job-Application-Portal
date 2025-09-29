@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { JobPostWithId } from '../types/jobs';
-import { ROUTES } from '../routes';
+import { ROUTES } from '../config/routes';
 
 interface JobCardProps {
   job: JobPostWithId;
